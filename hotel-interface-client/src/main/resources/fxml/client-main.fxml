@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.oussamalamrabet.hotel.client.controller.ClientMainControllerFixed"
+      spacing="30" style="-fx-background-color: linear-gradient(to bottom, #74b9ff, #0984e3); -fx-padding: 40;">
+
+   <!-- En-tête -->
+   <VBox spacing="15" style="-fx-alignment: center;">
+      <Label text="🏨 Hôtel Royal"
+             style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0, 0, 2);"/>
+      <Label fx:id="welcomeLabel" text="Bienvenue dans notre système de réservation!"
+             style="-fx-font-size: 16px; -fx-text-fill: white; -fx-font-weight: bold;"/>
+   </VBox>
+
+   <!-- Menu principal -->
+   <VBox spacing="20" style="-fx-alignment: center; -fx-max-width: 400;">
+
+      <Button fx:id="rechercherButton" text="🔍 Rechercher des Chambres" onAction="#handleRechercher"
+              prefWidth="300" prefHeight="60"
+              style="-fx-background-color: #00b894; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 0, 2);"/>
+
+      <Button fx:id="reserverButton" text="📝 Réserver une Chambre" onAction="#handleReserver"
+              prefWidth="300" prefHeight="60"
+              style="-fx-background-color: #fdcb6e; -fx-text-fill: #2d3436; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 0, 2);"/>
+
+      <Button fx:id="mesReservationsButton" text="📋 Gérer Mes Réservations" onAction="#handleMesReservations"
+              prefWidth="300" prefHeight="60"
+              style="-fx-background-color: #e17055; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 0, 2);"/>
+
+      <Button fx:id="profilButton" text="👤 Mon Profil" onAction="#handleProfil"
+              prefWidth="300" prefHeight="60"
+              style="-fx-background-color: #a29bfe; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 0, 2);"/>
+   </VBox>
+
+   <!-- Pied de page -->
+   <VBox spacing="5" style="-fx-alignment: center;">
+      <Separator style="-fx-background-color: rgba(255,255,255,0.3);"/>
+      <Label text="Service de réservation en ligne - Version 1.0"
+             style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.8);"/>
+   </VBox>
+
+</VBox>

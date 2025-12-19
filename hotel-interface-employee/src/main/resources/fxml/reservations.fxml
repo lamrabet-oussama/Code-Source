@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.oussamalamrabet.hotel.employee.controller.ReservationsController">
+
+    <top>
+        <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15;">
+            <Label text="Gestion des Réservations" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <ComboBox fx:id="statutComboBox" promptText="Statut" prefWidth="150"/>
+                <DatePicker fx:id="dateDebutPicker" promptText="Date début" prefWidth="140"/>
+                <DatePicker fx:id="dateFinPicker" promptText="Date fin" prefWidth="140"/>
+                <Button text="Filtrer" onAction="#handleFilter" style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+                <Button text="Tout afficher" onAction="#handleShowAll" style="-fx-background-color: #607D8B; -fx-text-fill: white;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Nouvelle Réservation" onAction="#handleNouvelleReservation" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="reservationsTable" style="-fx-background-color: white;">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="50">
+                    <cellValueFactory><PropertyValueFactory property="id"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="clientColumn" text="Client" prefWidth="180">
+                    <cellValueFactory><PropertyValueFactory property="client"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="chambreColumn" text="Chambre" prefWidth="100">
+                    <cellValueFactory><PropertyValueFactory property="chambre"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Date Début" prefWidth="120">
+                    <cellValueFactory><PropertyValueFactory property="dateDebut"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Date Fin" prefWidth="120">
+                    <cellValueFactory><PropertyValueFactory property="dateFin"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Nb Personnes" prefWidth="100">
+                    <cellValueFactory><PropertyValueFactory property="nombrePersonnes"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Montant" prefWidth="100">
+                    <cellValueFactory><PropertyValueFactory property="montantTotal"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Statut" prefWidth="120">
+                    <cellValueFactory><PropertyValueFactory property="statut"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Date Création" prefWidth="150">
+                    <cellValueFactory><PropertyValueFactory property="dateCreation"/></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" style="-fx-background-color: white; -fx-padding: 15;">
+            <Button fx:id="detailsButton" text="Détails" onAction="#handleDetails" style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+            <Button fx:id="modifierButton" text="Modifier" onAction="#handleModifier" style="-fx-background-color: #FF9800; -fx-text-fill: white;"/>
+            <Separator orientation="VERTICAL"/>
+            <Button fx:id="changerStatutButton" text="Changer Statut" onAction="#handleChangerStatut" style="-fx-background-color: #9C27B0; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button fx:id="annulerButton" text="Annuler" onAction="#handleAnnuler" style="-fx-background-color: #F44336; -fx-text-fill: white;"/>
+            <Separator orientation="VERTICAL"/>
+            <Button fx:id="confirmerButton" text="Confirmer" onAction="#handleConfirmer" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+            <Button fx:id="checkInButton" text="Check-in" onAction="#handleCheckIn" style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+            <Button fx:id="checkOutButton" text="Check-out" onAction="#handleCheckOut" style="-fx-background-color: #9C27B0; -fx-text-fill: white;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="countLabel" text="0 réservation(s)" style="-fx-font-size: 12;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
+

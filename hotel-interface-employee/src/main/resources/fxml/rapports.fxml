@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.oussamalamrabet.hotel.employee.controller.RapportsController"
+      spacing="15" style="-fx-background-color: #f5f5f5;">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Rapports et Statistiques" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+
+    <!-- Filtres -->
+    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8;">
+        <Label text="Période:" style="-fx-font-weight: bold;"/>
+        <DatePicker fx:id="dateDebutPicker" promptText="Date début" prefWidth="140"/>
+        <Label text="à"/>
+        <DatePicker fx:id="dateFinPicker" promptText="Date fin" prefWidth="140"/>
+        <Button text="📊 Générer Rapports" onAction="#handleGenerer" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="📥 Export PDF" onAction="#handleExportPDF" style="-fx-background-color: #F44336; -fx-text-fill: white;"/>
+        <Button text="📊 Export Excel" onAction="#handleExportExcel" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+    </HBox>
+
+    <!-- Graphiques -->
+    <HBox spacing="15" VBox.vgrow="ALWAYS">
+        <!-- Graphique Revenus -->
+        <VBox HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8;">
+            <Label text="Évolution des Revenus" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-padding: 0 0 10 0;"/>
+            <LineChart fx:id="revenusChart" VBox.vgrow="ALWAYS">
+                <xAxis>
+                    <CategoryAxis label="Mois"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Revenus (MAD)"/>
+                </yAxis>
+            </LineChart>
+        </VBox>
+
+        <!-- Graphique Occupation -->
+        <VBox HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8;">
+            <Label text="Taux d'Occupation Mensuel" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-padding: 0 0 10 0;"/>
+            <BarChart fx:id="occupationChart" VBox.vgrow="ALWAYS">
+                <xAxis>
+                    <CategoryAxis label="Mois"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Taux (%)"/>
+                </yAxis>
+            </BarChart>
+        </VBox>
+    </HBox>
+
+    <!-- Statistiques détaillées -->
+    <GridPane hgap="15" vgap="15">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="33"/>
+            <ColumnConstraints percentWidth="33"/>
+            <ColumnConstraints percentWidth="34"/>
+        </columnConstraints>
+
+        <VBox GridPane.columnIndex="0" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 8;">
+            <Label text="Rapport d'Occupation" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+            <Separator/>
+            <Label fx:id="tauxOccupationLabel" text="Taux: 0%" style="-fx-font-size: 12; -fx-padding: 5 0;"/>
+            <Label fx:id="chambresOccupeesLabel" text="Occupées: 0" style="-fx-font-size: 12;"/>
+            <Label fx:id="chambresDisponiblesLabel" text="Disponibles: 0" style="-fx-font-size: 12;"/>
+        </VBox>
+
+        <VBox GridPane.columnIndex="1" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 8;">
+            <Label text="Rapport de Revenus" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+            <Separator/>
+            <Label fx:id="revenuTotalLabel" text="Total: 0 MAD" style="-fx-font-size: 12; -fx-padding: 5 0;"/>
+            <Label fx:id="revenuHebergementLabel" text="Hébergement: 0 MAD" style="-fx-font-size: 12;"/>
+            <Label fx:id="revenuServicesLabel" text="Services: 0 MAD" style="-fx-font-size: 12;"/>
+        </VBox>
+
+        <VBox GridPane.columnIndex="2" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 8;">
+            <Label text="Réservations" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+            <Separator/>
+            <Label fx:id="nbReservationsLabel" text="Nombre: 0" style="-fx-font-size: 12; -fx-padding: 5 0;"/>
+            <Label fx:id="nbClientsLabel" text="Clients: 0" style="-fx-font-size: 12;"/>
+            <Label fx:id="montantMoyenLabel" text="Montant moyen: 0 MAD" style="-fx-font-size: 12;"/>
+        </VBox>
+    </GridPane>
+
+</VBox>
+

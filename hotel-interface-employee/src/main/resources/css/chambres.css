@@ -1,0 +1,116 @@
+/* Styles pour l'interface de gestion des chambres */
+
+/* Table des chambres */
+.table-view {
+    -fx-selection-bar: #2196F3;
+    -fx-selection-bar-non-focused: #BBDEFB;
+    -fx-background-color: white;
+}
+
+.table-view .column-header {
+    -fx-background-color: #f5f5f5;
+    -fx-border-color: #ddd;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #E3F2FD;
+    -fx-text-fill: black;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #F5F5F5;
+}
+
+/* Boutons de statut */
+.status-available {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+}
+
+.status-occupied {
+    -fx-background-color: #F44336;
+    -fx-text-fill: white;
+}
+
+.status-maintenance {
+    -fx-background-color: #FF9800;
+    -fx-text-fill: white;
+}
+
+/* Combobox personnalisés */
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #ddd;
+    -fx-border-radius: 3px;
+}
+
+.combo-box:focused {
+    -fx-border-color: #2196F3;
+    -fx-effect: dropshadow(three-pass-box, rgba(33, 150, 243, 0.3), 0, 0, 0, 1);
+}
+
+/* TextField personnalisés */
+.text-field {
+    -fx-background-color: white;
+    -fx-border-color: #ddd;
+    -fx-border-radius: 3px;
+    -fx-padding: 5px 8px;
+}
+
+.text-field:focused {
+    -fx-border-color: #2196F3;
+    -fx-effect: dropshadow(three-pass-box, rgba(33, 150, 243, 0.3), 0, 0, 0, 1);
+}
+
+/* Boutons personnalisés */
+.button {
+    -fx-cursor: hand;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+}
+
+.button:hover {
+    -fx-opacity: 0.9;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 2, 0, 0, 1);
+}
+
+.button:pressed {
+    -fx-opacity: 0.8;
+}
+
+/* Titre de section */
+.section-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333;
+}
+
+/* Messages d'erreur */
+.error-label {
+    -fx-text-fill: #d32f2f;
+    -fx-font-weight: bold;
+    -fx-background-color: #ffebee;
+    -fx-padding: 5px 10px;
+    -fx-border-color: #ffcdd2;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+}
+
+/* Dialog styles */
+.dialog-pane {
+    -fx-background-color: white;
+}
+
+.dialog-pane .titled-pane > .title {
+    -fx-background-color: #f8f9fa;
+    -fx-text-fill: #495057;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane .titled-pane > .content {
+    -fx-background-color: white;
+    -fx-border-color: #dee2e6;
+    -fx-border-width: 0 1px 1px 1px;
+}

@@ -1,0 +1,66 @@
+/* Styles pour la page de login */
+.login-container {
+    -fx-background-color: linear-gradient(to bottom, #667eea 0%, #764ba2 100%);
+}
+
+.login-form {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 20, 0, 0, 5);
+}
+
+.login-title {
+    -fx-font-family: "Arial Black", Arial, sans-serif;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2196F3;
+}
+
+.login-subtitle {
+    -fx-font-size: 16px;
+    -fx-text-fill: #666;
+}
+
+.login-field {
+    -fx-pref-height: 40;
+    -fx-font-size: 14;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: #ddd;
+    -fx-border-width: 1;
+}
+
+.login-field:focused {
+    -fx-border-color: #2196F3;
+    -fx-border-width: 2;
+}
+
+.login-button {
+    -fx-background-color: #2196F3;
+    -fx-text-fill: white;
+    -fx-font-size: 16;
+    -fx-font-weight: bold;
+    -fx-pref-height: 45;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.login-button:hover {
+    -fx-background-color: #1976D2;
+}
+
+.login-button:pressed {
+    -fx-background-color: #1565C0;
+}
+
+.error-label {
+    -fx-text-fill: #f44336;
+    -fx-font-size: 12;
+    -fx-font-weight: bold;
+}
+
+.info-label {
+    -fx-font-size: 11;
+    -fx-text-fill: #999;
+    -fx-font-style: italic;
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.oussamalamrabet.hotel.client.controller.AccueilController"
+      alignment="CENTER" spacing="30">
+
+    <padding>
+        <Insets top="50" right="50" bottom="50" left="50"/>
+    </padding>
+
+    <Label text="Bienvenue à l'Hôtel" style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+
+    <Label text="Réservez votre chambre en ligne" style="-fx-font-size: 16px;"/>
+
+    <VBox spacing="15" alignment="CENTER">
+        <Button text="Rechercher des Chambres" onAction="#allerRechercherChambres"
+                prefWidth="250" prefHeight="40"/>
+
+        <Button text="Faire une Réservation" onAction="#allerReserver"
+                prefWidth="250" prefHeight="40"/>
+
+        <Button text="Mon Profil" onAction="#allerProfil"
+                prefWidth="250" prefHeight="40"/>
+    </VBox>
+
+</VBox>
+

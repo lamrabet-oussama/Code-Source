@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.oussamalamrabet.hotel.client.controller.ReservationClientController">
+
+   <content>
+      <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: #f8f9fa;">
+
+         <!-- En-tête -->
+         <VBox spacing="10" style="-fx-alignment: center;">
+            <Label text="🏨 Réservation de Chambre"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <Label fx:id="statusLabel" text="Sélectionnez vos dates pour rechercher les chambres disponibles"
+                   style="-fx-font-size: 14px; -fx-text-fill: #666;"/>
+            <ProgressIndicator fx:id="loadingIndicator" maxHeight="30" maxWidth="30" visible="false"/>
+         </VBox>
+
+         <Separator/>
+
+         <!-- Critères de recherche -->
+         <VBox spacing="15">
+            <Label text="📅 Critères de recherche"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+
+            <GridPane hgap="20" vgap="15">
+               <columnConstraints>
+                  <ColumnConstraints minWidth="120" prefWidth="120"/>
+                  <ColumnConstraints minWidth="150" prefWidth="150" hgrow="ALWAYS"/>
+                  <ColumnConstraints minWidth="120" prefWidth="120"/>
+                  <ColumnConstraints minWidth="150" prefWidth="150" hgrow="ALWAYS"/>
+               </columnConstraints>
+
+               <Label text="Date d'arrivée:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                      style="-fx-font-weight: bold;"/>
+               <DatePicker fx:id="dateArrivee" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                          promptText="Sélectionnez la date d'arrivée"/>
+
+               <Label text="Date de départ:" GridPane.rowIndex="0" GridPane.columnIndex="2"
+                      style="-fx-font-weight: bold;"/>
+               <DatePicker fx:id="dateDepart" GridPane.rowIndex="0" GridPane.columnIndex="3"
+                          promptText="Sélectionnez la date de départ"/>
+
+               <Label text="Nombre de personnes:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                      style="-fx-font-weight: bold;"/>
+               <ComboBox fx:id="nombrePersonnesCombo" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                        promptText="Choisissez le nombre de personnes"/>
+
+               <HBox spacing="10" GridPane.rowIndex="1" GridPane.columnIndex="2" GridPane.columnSpan="2"
+                     style="-fx-alignment: center-left;">
+                  <Button fx:id="rechercherButton" text="🔍 Rechercher" onAction="#handleRechercher"
+                          style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-padding: 10 20; -fx-font-weight: bold;"/>
+                  <Button fx:id="reinitialiserButton" text="🔄 Réinitialiser" onAction="#handleReinitialiser"
+                          style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-padding: 10 20;"/>
+               </HBox>
+            </GridPane>
+         </VBox>
+
+         <Separator/>
+
+         <!-- Chambres disponibles -->
+         <VBox spacing="15">
+            <Label text="🏨 Chambres disponibles"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+
+            <TableView fx:id="chambresTable" prefHeight="250"
+                      style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-width: 1;">
+               <columns>
+                  <TableColumn fx:id="numeroColumn" text="Numéro" prefWidth="80" minWidth="80"/>
+                  <TableColumn fx:id="typeColumn" text="Type" prefWidth="120" minWidth="120"/>
+                  <TableColumn fx:id="capaciteColumn" text="Capacité" prefWidth="100" minWidth="100"/>
+                  <TableColumn fx:id="prixColumn" text="Prix/nuit" prefWidth="120" minWidth="120"/>
+                  <TableColumn fx:id="etageColumn" text="Étage" prefWidth="80" minWidth="80"/>
+               </columns>
+               <placeholder>
+                  <Label text="Effectuez une recherche pour afficher les chambres disponibles"
+                         style="-fx-text-fill: #999; -fx-font-style: italic;"/>
+               </placeholder>
+            </TableView>
+         </VBox>
+
+         <!-- Détails de la réservation -->
+         <VBox fx:id="detailsReservationPanel" spacing="15" visible="false"
+               style="-fx-background-color: white; -fx-padding: 20; -fx-border-color: #3498db; -fx-border-width: 2; -fx-border-radius: 5;">
+
+            <Label text="📋 Détails de votre réservation"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+
+            <GridPane hgap="15" vgap="10">
+               <columnConstraints>
+                  <ColumnConstraints minWidth="120" prefWidth="120"/>
+                  <ColumnConstraints minWidth="200" prefWidth="200" hgrow="ALWAYS"/>
+                  <ColumnConstraints minWidth="120" prefWidth="120"/>
+                  <ColumnConstraints minWidth="200" prefWidth="200" hgrow="ALWAYS"/>
+               </columnConstraints>
+
+               <Label text="Chambre sélectionnée:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                      style="-fx-font-weight: bold;"/>
+               <Label fx:id="chambreSelectionneeLabel" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                      style="-fx-text-fill: #2c3e50;"/>
+
+               <Label text="Période:" GridPane.rowIndex="0" GridPane.columnIndex="2"
+                      style="-fx-font-weight: bold;"/>
+               <Label fx:id="periodeLabel" GridPane.rowIndex="0" GridPane.columnIndex="3"
+                      style="-fx-text-fill: #2c3e50;"/>
+
+               <Label text="Nombre de nuits:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                      style="-fx-font-weight: bold;"/>
+               <Label fx:id="nombreNuitsLabel" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                      style="-fx-text-fill: #2c3e50;"/>
+
+               <Label text="Prix total:" GridPane.rowIndex="1" GridPane.columnIndex="2"
+                      style="-fx-font-weight: bold;"/>
+               <Label fx:id="prixTotalLabel" GridPane.rowIndex="1" GridPane.columnIndex="3"
+                      style="-fx-text-fill: #e74c3c; -fx-font-weight: bold; -fx-font-size: 16px;"/>
+            </GridPane>
+
+            <Label text="Description de la chambre:" style="-fx-font-weight: bold;"/>
+            <TextArea fx:id="descriptionTextArea" prefRowCount="3" editable="false"
+                     style="-fx-background-color: #f8f9fa; -fx-border-color: #ddd;"/>
+         </VBox>
+
+         <!-- Informations client -->
+         <VBox spacing="15"
+               style="-fx-background-color: white; -fx-padding: 20; -fx-border-color: #27ae60; -fx-border-width: 2; -fx-border-radius: 5;">
+
+            <Label text="👤 Vos informations"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+
+            <GridPane hgap="20" vgap="15">
+               <columnConstraints>
+                  <ColumnConstraints minWidth="120" prefWidth="120"/>
+                  <ColumnConstraints minWidth="200" prefWidth="200" hgrow="ALWAYS"/>
+                  <ColumnConstraints minWidth="120" prefWidth="120"/>
+                  <ColumnConstraints minWidth="200" prefWidth="200" hgrow="ALWAYS"/>
+               </columnConstraints>
+
+               <Label text="Nom *:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                      style="-fx-font-weight: bold;"/>
+               <TextField fx:id="nomClientField" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                         promptText="Votre nom de famille"/>
+
+               <Label text="Prénom *:" GridPane.rowIndex="0" GridPane.columnIndex="2"
+                      style="-fx-font-weight: bold;"/>
+               <TextField fx:id="prenomClientField" GridPane.rowIndex="0" GridPane.columnIndex="3"
+                         promptText="Votre prénom"/>
+
+               <Label text="Email *:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                      style="-fx-font-weight: bold;"/>
+               <TextField fx:id="emailClientField" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                         promptText="votre.email@exemple.com"/>
+
+               <Label text="Téléphone:" GridPane.rowIndex="1" GridPane.columnIndex="2"
+                      style="-fx-font-weight: bold;"/>
+               <TextField fx:id="telephoneClientField" GridPane.rowIndex="1" GridPane.columnIndex="3"
+                         promptText="Votre numéro de téléphone"/>
+            </GridPane>
+
+            <Label text="Commentaires (optionnel):" style="-fx-font-weight: bold;"/>
+            <TextArea fx:id="commentairesTextArea" prefRowCount="3"
+                     promptText="Ajoutez des commentaires ou demandes spéciales..."/>
+         </VBox>
+
+         <!-- Bouton de confirmation -->
+         <HBox style="-fx-alignment: center; -fx-padding: 20;">
+            <Button fx:id="confirmerReservationButton" text="✅ Confirmer la réservation"
+                   onAction="#handleConfirmerReservation" disable="true"
+                   style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-padding: 15 30; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+         </HBox>
+
+      </VBox>
+   </content>
+</ScrollPane>

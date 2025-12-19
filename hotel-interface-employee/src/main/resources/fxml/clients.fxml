@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.oussamalamrabet.hotel.employee.controller.ClientsController"
+           >
+
+    <top>
+        <VBox spacing="15" style="-fx-background-color: #f8f9fa; -fx-padding: 20; -fx-border-color: #dee2e6; -fx-border-width: 0 0 1 0;">
+            <Label text="Gestion des Clients" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #343a40;"/>
+
+            <!-- Recherche principale -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label text="Recherche rapide:" style="-fx-font-weight: bold; -fx-text-fill: #495057;"/>
+                <TextField fx:id="searchField" promptText="Nom, prénom, email, téléphone ou CIN..." prefWidth="300">
+                    <tooltip><Tooltip text="Recherche dans tous les champs texte du client"/></tooltip>
+                </TextField>
+                <Button text="Rechercher" onAction="#handleSearch" style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-padding: 8 16;">
+                    <tooltip><Tooltip text="Lancer la recherche (ou appuyez sur Entrée)"/></tooltip>
+                </Button>
+                <Button text="Réinitialiser" onAction="#handleShowAll" style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-padding: 8 16;">
+                    <tooltip><Tooltip text="Afficher tous les clients"/></tooltip>
+                </Button>
+            </HBox>
+
+            <!-- Filtres avancés -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label text="Filtres avancés:" style="-fx-font-weight: bold; -fx-text-fill: #495057;"/>
+                <ComboBox fx:id="typeClientComboBox" promptText="Tous les types" prefWidth="140">
+                    <tooltip><Tooltip text="Filtrer par type de client"/></tooltip>
+                </ComboBox>
+                <ComboBox fx:id="nationaliteComboBox" promptText="Toutes nationalités" prefWidth="150">
+                    <tooltip><Tooltip text="Filtrer par nationalité"/></tooltip>
+                </ComboBox>
+                <CheckBox fx:id="vipOnlyCheckBox" text="VIP seulement">
+                    <tooltip><Tooltip text="Afficher uniquement les clients VIP"/></tooltip>
+                </CheckBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Nouveau Client" onAction="#handleNouveauClient"
+                       style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-font-size: 14;">
+                    <tooltip><Tooltip text="Créer un nouveau client"/></tooltip>
+                </Button>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="clientsTable" style="-fx-background-color: white;">
+            <columns>
+                <TableColumn text="ID" prefWidth="60" sortable="true">
+                    <cellValueFactory><PropertyValueFactory property="id"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Nom" prefWidth="130" sortable="true">
+                    <cellValueFactory><PropertyValueFactory property="nom"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Prénom" prefWidth="130" sortable="true">
+                    <cellValueFactory><PropertyValueFactory property="prenom"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Email" prefWidth="220" sortable="true">
+                    <cellValueFactory><PropertyValueFactory property="email"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Téléphone" prefWidth="130" sortable="true">
+                    <cellValueFactory><PropertyValueFactory property="telephone"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="CIN" prefWidth="100" sortable="true">
+                    <cellValueFactory><PropertyValueFactory property="cin"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Type Client" prefWidth="110" sortable="true">
+                    <cellValueFactory><PropertyValueFactory property="typeClient"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Nationalité" prefWidth="120" sortable="true">
+                    <cellValueFactory><PropertyValueFactory property="nationalite"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Date Naissance" prefWidth="130" sortable="true">
+                    <cellValueFactory><PropertyValueFactory property="dateNaissance"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Adresse" prefWidth="200" sortable="false">
+                    <cellValueFactory><PropertyValueFactory property="adresse"/></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="12" style="-fx-background-color: #f8f9fa; -fx-padding: 15; -fx-border-color: #dee2e6; -fx-border-width: 1 0 0 0;">
+            <!-- Actions principales -->
+            <Button text="👁️ Détails" onAction="#handleDetails" style="-fx-background-color: #17a2b8; -fx-text-fill: white; -fx-padding: 8 15;">
+                <tooltip><Tooltip text="Voir tous les détails du client sélectionné"/></tooltip>
+            </Button>
+            <Button text="Modifier" onAction="#handleModifier" style="-fx-background-color: #fd7e14; -fx-text-fill: white; -fx-padding: 8 15;">
+                <tooltip><Tooltip text="Modifier les informations du client sélectionné"/></tooltip>
+            </Button>
+            <Button text="🗑️ Supprimer" onAction="#handleSupprimer" style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-padding: 8 15;">
+                <tooltip><Tooltip text="Supprimer définitivement le client sélectionné"/></tooltip>
+            </Button>
+
+            <Separator orientation="VERTICAL"/>
+
+            <!-- Actions spécialisées -->
+            <Label text="Actions spéciales:" style="-fx-font-weight: bold; -fx-text-fill: #495057;"/>
+            <Button text="⭐ Promouvoir VIP" onAction="#handlePromouvoirVIP" style="-fx-background-color: #ffc107; -fx-text-fill: #212529; -fx-font-weight: bold; -fx-padding: 8 15;">
+                <tooltip><Tooltip text="Changer le type du client vers VIP"/></tooltip>
+            </Button>
+            <Button text="🏢 Type Entreprise" onAction="#handleChangerTypeEntreprise" style="-fx-background-color: #6f42c1; -fx-text-fill: white; -fx-padding: 8 15;">
+                <tooltip><Tooltip text="Changer le type du client vers Entreprise"/></tooltip>
+            </Button>
+            <Button text="📋 Ses Réservations" onAction="#handleVoirReservations" style="-fx-background-color: #20c997; -fx-text-fill: white; -fx-padding: 8 15;">
+                <tooltip><Tooltip text="Voir l'historique des réservations du client"/></tooltip>
+            </Button>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Statistiques -->
+            <VBox alignment="CENTER_RIGHT" spacing="3">
+                <Label fx:id="countLabel" text="0 client(s)" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #495057;"/>
+                <Label fx:id="statsLabel" text="" style="-fx-font-size: 11; -fx-text-fill: #6c757d;"/>
+            </VBox>
+        </HBox>
+    </bottom>
+
+</BorderPane>
+

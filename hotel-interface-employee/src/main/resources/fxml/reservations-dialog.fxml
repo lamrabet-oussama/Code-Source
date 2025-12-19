@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<DialogPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.oussamalamrabet.hotel.employee.controller.ReservationsDialogController">
+
+    <headerText>Réservations Client</headerText>
+
+    <content>
+        <VBox spacing="15" style="-fx-padding: 20;">
+
+            <!-- Informations client -->
+            <VBox spacing="5">
+                <Label fx:id="clientInfoLabel" text="Client: "
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Label fx:id="clientDetailsLabel" text=""
+                       style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+            </VBox>
+
+            <Separator/>
+
+            <!-- Statistiques -->
+            <HBox spacing="30" style="-fx-alignment: center;">
+                <VBox spacing="3" style="-fx-alignment: center;">
+                    <Label fx:id="totalReservationsLabel" text="0"
+                           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+                    <Label text="Réservations" style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+                </VBox>
+
+                <VBox spacing="3" style="-fx-alignment: center;">
+                    <Label fx:id="reservationsActivesLabel" text="0"
+                           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+                    <Label text="Actives" style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+                </VBox>
+
+                <VBox spacing="3" style="-fx-alignment: center;">
+                    <Label fx:id="totalNuiteesLabel" text="0"
+                           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #e74c3c;"/>
+                    <Label text="Nuitées" style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Filtres -->
+            <HBox spacing="10" style="-fx-alignment: center-left;">
+                <Label text="Filtrer:" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="statutComboBox" promptText="Tous les statuts" prefWidth="120"/>
+                <DatePicker fx:id="dateDebutFiltre" promptText="Date début"/>
+                <DatePicker fx:id="dateFinFiltre" promptText="Date fin"/>
+                <Button text="🔍 Filtrer" onAction="#handleFiltrer" style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                <Button text="🔄 Tout" onAction="#handleTout" style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+            </HBox>
+
+            <!-- Table des réservations -->
+            <TableView fx:id="reservationsTable" prefHeight="400" prefWidth="800">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="chambreColumn" text="Chambre" prefWidth="80"/>
+                    <TableColumn fx:id="typeColumn" text="Type" prefWidth="100"/>
+                    <TableColumn fx:id="dateDebutColumn" text="Date début" prefWidth="100"/>
+                    <TableColumn fx:id="dateFinColumn" text="Date fin" prefWidth="100"/>
+                    <TableColumn fx:id="dureeColumn" text="Durée" prefWidth="70"/>
+                    <TableColumn fx:id="statutColumn" text="Statut" prefWidth="90"/>
+                    <TableColumn fx:id="prixColumn" text="Prix Total" prefWidth="100"/>
+                </columns>
+            </TableView>
+
+            <!-- Détails réservation sélectionnée -->
+            <VBox spacing="10">
+                <Label text="Détails de la réservation sélectionnée:"
+                       style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                <TextArea fx:id="detailsTextArea" prefRowCount="4" editable="false"
+                         promptText="Sélectionnez une réservation pour voir les détails..."
+                         style="-fx-font-family: 'Courier New'; -fx-font-size: 12px;"/>
+            </VBox>
+
+            <!-- Actions -->
+            <HBox spacing="10" style="-fx-alignment: center;">
+                <Button text="📋 Exporter PDF" onAction="#handleExporterPDF"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 8 15;"/>
+                <Button text="✉️ Envoyer par Email" onAction="#handleEnvoyerEmail"
+                        style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-padding: 8 15;"/>
+                <Button text="🔄 Actualiser" onAction="#handleActualiser"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-padding: 8 15;"/>
+            </HBox>
+        </VBox>
+    </content>
+
+    <buttonTypes>
+        <ButtonType fx:id="closeButtonType" text="Fermer" buttonData="CANCEL_CLOSE"/>
+    </buttonTypes>
+
+</DialogPane>

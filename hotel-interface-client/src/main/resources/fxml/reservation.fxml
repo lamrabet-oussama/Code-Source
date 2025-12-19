@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.oussamalamrabet.hotel.client.controller.ReservationController"
+      spacing="20">
+
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <Label text="Nouvelle Réservation" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="15">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120"/>
+            <ColumnConstraints minWidth="200"/>
+        </columnConstraints>
+
+        <Label text="Chambre:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="chambreComboBox" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="200"/>
+
+        <Label text="Date début:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <DatePicker fx:id="dateDebutPicker" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="200"/>
+
+        <Label text="Date fin:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <DatePicker fx:id="dateFinPicker" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="200"/>
+
+        <Label text="Nom:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="nomField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Prénom:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <TextField fx:id="prenomField" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+        <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        <Label text="Téléphone:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+        <TextField fx:id="telephoneField" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Confirmer la Réservation" onAction="#confirmerReservation" prefWidth="200"/>
+    </HBox>
+
+    <Label fx:id="messageLabel" text="" style="-fx-text-fill: green;"/>
+
+</VBox>
+

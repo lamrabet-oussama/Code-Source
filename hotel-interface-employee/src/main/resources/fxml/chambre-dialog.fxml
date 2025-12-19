@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<DialogPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.oussamalamrabet.hotel.employee.controller.ChambreDialogController">
+
+    <headerText>Gestion de Chambre</headerText>
+
+    <content>
+        <VBox spacing="15" style="-fx-padding: 20;">
+
+            <!-- Informations de base -->
+            <TitledPane text="📋 Informations de Base" expanded="true" collapsible="false">
+                <GridPane hgap="15" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120" prefWidth="120"/>
+                        <ColumnConstraints minWidth="200" prefWidth="200" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Numéro *:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="numeroField" GridPane.rowIndex="0" GridPane.columnIndex="1" promptText="Ex: 101, 205, 302...">
+                        <tooltip><Tooltip text="Numéro unique de la chambre (obligatoire)"/></tooltip>
+                    </TextField>
+
+                    <Label text="Type *:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="typeComboBox" GridPane.rowIndex="1" GridPane.columnIndex="1" maxWidth="Infinity">
+                        <tooltip><Tooltip text="Type de chambre (obligatoire)"/></tooltip>
+                    </ComboBox>
+
+                    <Label text="Étage *:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <Spinner fx:id="etageSpinner" GridPane.rowIndex="2" GridPane.columnIndex="1" min="1" max="20" initialValue="1" editable="true" maxWidth="100">
+                        <tooltip><Tooltip text="Étage où se trouve la chambre"/></tooltip>
+                    </Spinner>
+
+                    <Label text="Capacité *:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <Spinner fx:id="capaciteSpinner" GridPane.rowIndex="3" GridPane.columnIndex="1" min="1" max="10" initialValue="2" editable="true" maxWidth="100">
+                        <tooltip><Tooltip text="Nombre maximum de personnes"/></tooltip>
+                    </Spinner>
+                </GridPane>
+            </TitledPane>
+
+            <!-- Tarification -->
+            <TitledPane text="💰 Tarification" expanded="true" collapsible="false">
+                <GridPane hgap="15" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120" prefWidth="120"/>
+                        <ColumnConstraints minWidth="200" prefWidth="200" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Prix par nuit *:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <HBox GridPane.rowIndex="0" GridPane.columnIndex="1" spacing="5" alignment="CENTER_LEFT">
+                        <TextField fx:id="prixField" promptText="0.00" prefWidth="150">
+                            <tooltip><Tooltip text="Prix en MAD par nuit"/></tooltip>
+                        </TextField>
+                        <Label text="MAD" style="-fx-font-weight: bold; -fx-text-fill: #666;"/>
+                    </HBox>
+                </GridPane>
+            </TitledPane>
+
+            <!-- Statut et Description -->
+            <TitledPane text="📝 Détails Supplémentaires" expanded="true" collapsible="false">
+                <GridPane hgap="15" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120" prefWidth="120"/>
+                        <ColumnConstraints minWidth="200" prefWidth="200" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Statut:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="statutComboBox" GridPane.rowIndex="0" GridPane.columnIndex="1" maxWidth="Infinity">
+                        <tooltip><Tooltip text="Statut actuel de la chambre"/></tooltip>
+                    </ComboBox>
+
+                    <Label text="Description:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: bold;" alignment="TOP_LEFT"/>
+                    <TextArea fx:id="descriptionField" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                             promptText="Description de la chambre, équipements, vue..."
+                             prefRowCount="3" wrapText="true">
+                        <tooltip><Tooltip text="Description détaillée de la chambre et de ses équipements"/></tooltip>
+                    </TextArea>
+                </GridPane>
+            </TitledPane>
+
+            <!-- Messages d'erreur -->
+            <Label fx:id="errorLabel" text="" style="-fx-text-fill: #d32f2f; -fx-font-weight: bold;" visible="false" managed="false"/>
+
+            <!-- Note obligatoire -->
+            <Label text="* Champs obligatoires" style="-fx-font-size: 11; -fx-text-fill: #666; -fx-font-style: italic;"/>
+        </VBox>
+    </content>
+
+    <buttonTypes>
+        <ButtonType fx:id="saveButtonType" text="💾 Enregistrer" buttonData="OK_DONE"/>
+        <ButtonType fx:id="cancelButtonType" text="❌ Annuler" buttonData="CANCEL_CLOSE"/>
+    </buttonTypes>
+
+</DialogPane>

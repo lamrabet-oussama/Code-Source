@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.oussamalamrabet.hotel.employee.controller.LoginController">
+
+    <VBox alignment="CENTER" spacing="20" style="-fx-background-color: #f5f5f5;">
+        <padding>
+            <Insets top="50" right="50" bottom="50" left="50"/>
+        </padding>
+
+        <VBox alignment="CENTER" spacing="10" style="-fx-background-color: white; -fx-padding: 40; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);">
+            <maxWidth>400</maxWidth>
+
+            <Label text="Système de Gestion d'Hôtel" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2196F3;"/>
+            <Label text="Interface Employé" style="-fx-font-size: 14; -fx-text-fill: #666;"/>
+
+            <Separator prefWidth="200"/>
+
+            <VBox spacing="10" style="-fx-padding: 20 0 0 0;">
+                <Label text="Nom d'utilisateur:" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="usernameField" promptText="Entrez votre nom d'utilisateur"
+                          style="-fx-pref-height: 35;"/>
+
+                <Label text="Mot de passe:" style="-fx-font-weight: bold; -fx-padding: 10 0 0 0;"/>
+                <PasswordField fx:id="passwordField" promptText="Entrez votre mot de passe"
+                              style="-fx-pref-height: 35;"/>
+
+                <Label fx:id="errorLabel" style="-fx-text-fill: red; -fx-font-size: 12;"
+                       visible="false" managed="false"/>
+
+                <Button fx:id="loginButton" text="Se connecter" onAction="#handleLogin"
+                       style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-pref-height: 40; -fx-pref-width: 200; -fx-cursor: hand;"
+                       defaultButton="true">
+                    <VBox.margin>
+                        <Insets top="20"/>
+                    </VBox.margin>
+                </Button>
+            </VBox>
+        </VBox>
+    </VBox>
+</StackPane>
+

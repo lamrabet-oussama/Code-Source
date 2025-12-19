@@ -1,0 +1,180 @@
+/* Styles pour l'interface de gestion des clients */
+
+/* Table des clients */
+.table-view {
+    -fx-selection-bar: #007bff;
+    -fx-selection-bar-non-focused: #b3d4fc;
+    -fx-background-color: white;
+}
+
+.table-view .column-header {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #dee2e6;
+    -fx-font-weight: bold;
+    -fx-text-fill: #495057;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #e3f2fd;
+    -fx-text-fill: black;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #f5f5f5;
+}
+
+/* Styles selon le type de client */
+.client-standard {
+    -fx-text-fill: #495057;
+}
+
+.client-vip {
+    -fx-text-fill: #dc3545;
+    -fx-font-weight: bold;
+}
+
+.client-entreprise {
+    -fx-text-fill: #6f42c1;
+    -fx-font-weight: bold;
+}
+
+/* Boutons d'action */
+.button {
+    -fx-cursor: hand;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-font-size: 13px;
+}
+
+.button:hover {
+    -fx-opacity: 0.9;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 3, 0, 0, 1);
+}
+
+.button:pressed {
+    -fx-opacity: 0.8;
+}
+
+/* ComboBox personnalisés */
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #ced4da;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.combo-box:focused {
+    -fx-border-color: #007bff;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 123, 255, 0.3), 0, 0, 0, 1);
+}
+
+/* TextField personnalisés */
+.text-field {
+    -fx-background-color: white;
+    -fx-border-color: #ced4da;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px 12px;
+}
+
+.text-field:focused {
+    -fx-border-color: #007bff;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 123, 255, 0.3), 0, 0, 0, 1);
+}
+
+.text-area {
+    -fx-background-color: white;
+    -fx-border-color: #ced4da;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.text-area:focused {
+    -fx-border-color: #007bff;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 123, 255, 0.3), 0, 0, 0, 1);
+}
+
+/* DatePicker */
+.date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #ced4da;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.date-picker:focused {
+    -fx-border-color: #007bff;
+}
+
+/* CheckBox */
+.check-box {
+    -fx-text-fill: #495057;
+    -fx-font-weight: normal;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #007bff;
+    -fx-border-color: #007bff;
+}
+
+/* Dialog styles */
+.dialog-pane {
+    -fx-background-color: white;
+    -fx-padding: 0;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #007bff;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane .titled-pane > .title {
+    -fx-background-color: #f8f9fa;
+    -fx-text-fill: #495057;
+    -fx-font-weight: bold;
+    -fx-border-color: #dee2e6;
+    -fx-border-width: 0 0 1 0;
+}
+
+.dialog-pane .titled-pane > .content {
+    -fx-background-color: white;
+    -fx-padding: 15;
+}
+
+/* Messages d'erreur */
+.error-label {
+    -fx-text-fill: #dc3545;
+    -fx-font-weight: bold;
+    -fx-background-color: #f8d7da;
+    -fx-padding: 10;
+    -fx-border-color: #f5c6cb;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+/* Labels informatifs */
+.info-label {
+    -fx-text-fill: #6c757d;
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+}
+
+/* Statistiques */
+.stats-container {
+    -fx-background-color: #f8f9fa;
+    -fx-padding: 10;
+    -fx-border-color: #dee2e6;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+/* Séparateurs */
+.separator:horizontal .line {
+    -fx-border-color: #dee2e6;
+}
+
+.separator:vertical .line {
+    -fx-border-color: #dee2e6;
+}

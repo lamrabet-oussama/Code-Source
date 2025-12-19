@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.oussamalamrabet.hotel.employee.controller.DashboardController"
+      spacing="15" style="-fx-background-color: #f5f5f5;">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Tableau de Bord" style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+
+    <!-- Cartes statistiques -->
+    <GridPane hgap="15" vgap="15">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+        </columnConstraints>
+
+        <!-- Card Chambres -->
+        <VBox GridPane.columnIndex="0" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+            <Label text="Chambres Totales" style="-fx-font-size: 12; -fx-text-fill: #666;"/>
+            <Label fx:id="totalChambresLabel" text="0" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #2196F3;"/>
+            <Label fx:id="chambresDispoLabel" text="0 disponibles" style="-fx-font-size: 11; -fx-text-fill: #4CAF50;"/>
+        </VBox>
+
+        <!-- Card Clients -->
+        <VBox GridPane.columnIndex="1" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+            <Label text="Clients" style="-fx-font-size: 12; -fx-text-fill: #666;"/>
+            <Label fx:id="totalClientsLabel" text="0" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #FF9800;"/>
+            <Label fx:id="clientsVIPLabel" text="0 VIP" style="-fx-font-size: 11; -fx-text-fill: #FFC107;"/>
+        </VBox>
+
+        <!-- Card Réservations -->
+        <VBox GridPane.columnIndex="2" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+            <Label text="Réservations" style="-fx-font-size: 12; -fx-text-fill: #666;"/>
+            <Label fx:id="totalReservationsLabel" text="0" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #9C27B0;"/>
+            <Label fx:id="reservationsJourLabel" text="0 aujourd'hui" style="-fx-font-size: 11; -fx-text-fill: #E91E63;"/>
+        </VBox>
+
+        <!-- Card Revenus -->
+        <VBox GridPane.columnIndex="3" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+            <Label text="Revenus du Mois" style="-fx-font-size: 12; -fx-text-fill: #666;"/>
+            <Label fx:id="revenuMoisLabel" text="0 MAD" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #4CAF50;"/>
+            <Label fx:id="tauxOccupationLabel" text="Occupation: 0%" style="-fx-font-size: 11; -fx-text-fill: #009688;"/>
+        </VBox>
+    </GridPane>
+
+    <!-- Graphiques -->
+    <HBox spacing="15" VBox.vgrow="ALWAYS">
+        <!-- Graphique Occupation -->
+        <VBox HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+            <Label text="Taux d'Occupation" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-padding: 0 0 10 0;"/>
+            <PieChart fx:id="occupationChart" VBox.vgrow="ALWAYS"/>
+        </VBox>
+
+        <!-- Graphique Réservations -->
+        <VBox HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+            <Label text="Réservations par Statut" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-padding: 0 0 10 0;"/>
+            <BarChart fx:id="reservationsChart" VBox.vgrow="ALWAYS">
+                <xAxis>
+                    <CategoryAxis label="Statut"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Nombre"/>
+                </yAxis>
+            </BarChart>
+        </VBox>
+    </HBox>
+
+    <!-- Actions rapides -->
+    <HBox spacing="10">
+        <Button text="🔄 Actualiser" onAction="#handleRefresh" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-size: 12; -fx-padding: 10 20; -fx-cursor: hand;"/>
+        <Button text="📅 Nouvelle Réservation" onAction="#handleNewReservation" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 12; -fx-padding: 10 20; -fx-cursor: hand;"/>
+        <Button text="👤 Nouveau Client" onAction="#handleNewClient" style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-font-size: 12; -fx-padding: 10 20; -fx-cursor: hand;"/>
+    </HBox>
+
+</VBox>
+

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.oussamalamrabet.hotel.employee.controller.FacturesController">
+
+    <top>
+        <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15;">
+            <Label text="Gestion des Factures" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <ComboBox fx:id="statutFactureComboBox" promptText="Statut" prefWidth="150"/>
+                <DatePicker fx:id="dateDebutFacturePicker" promptText="Date début" prefWidth="140"/>
+                <DatePicker fx:id="dateFinFacturePicker" promptText="Date fin" prefWidth="140"/>
+                <TextField fx:id="numeroFactureField" promptText="Numéro facture" prefWidth="120"/>
+                <Button text="Filtrer" onAction="#handleFiltrerFactures" style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+                <Button text="Tout afficher" onAction="#handleAfficherToutesFactures" style="-fx-background-color: #607D8B; -fx-text-fill: white;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="statistiquesLabel" text="0 facture(s)" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+            </HBox>
+
+            <!-- Statistiques rapides -->
+            <HBox spacing="20" alignment="CENTER_LEFT" style="-fx-background-color: #f5f5f5; -fx-padding: 10; -fx-background-radius: 5;">
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="Total HT" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                    <Label fx:id="totalHTLabel" text="0.00 MAD" style="-fx-font-size: 14; -fx-text-fill: #2196F3;"/>
+                </VBox>
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="Total TTC" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                    <Label fx:id="totalTTCLabel" text="0.00 MAD" style="-fx-font-size: 14; -fx-text-fill: #4CAF50;"/>
+                </VBox>
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="Payé" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                    <Label fx:id="totalPayeLabel" text="0.00 MAD" style="-fx-font-size: 14; -fx-text-fill: #FF9800;"/>
+                </VBox>
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="Restant" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                    <Label fx:id="totalRestantLabel" text="0.00 MAD" style="-fx-font-size: 14; -fx-text-fill: #F44336;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="facturesTable" style="-fx-background-color: white;">
+            <columns>
+                <TableColumn fx:id="idFactureColumn" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="numeroFactureColumn" text="N° Facture" prefWidth="140"/>
+                <TableColumn fx:id="clientFactureColumn" text="Client" prefWidth="150"/>
+                <TableColumn fx:id="reservationFactureColumn" text="Réservation" prefWidth="100"/>
+                <TableColumn fx:id="dateEmissionColumn" text="Date Émission" prefWidth="120"/>
+                <TableColumn fx:id="dateEcheanceColumn" text="Échéance" prefWidth="120"/>
+                <TableColumn fx:id="montantHTColumn" text="Montant HT" prefWidth="100"/>
+                <TableColumn fx:id="montantTTCColumn" text="Montant TTC" prefWidth="100"/>
+                <TableColumn fx:id="montantPayeColumn" text="Payé" prefWidth="100"/>
+                <TableColumn fx:id="montantRestantColumn" text="Restant" prefWidth="100"/>
+                <TableColumn fx:id="pourcentageColumn" text="% Payé" prefWidth="80"/>
+                <TableColumn fx:id="statutFactureColumn" text="Statut" prefWidth="120"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" style="-fx-background-color: white; -fx-padding: 15;">
+            <Button fx:id="detailsFactureButton" text="Détails" onAction="#handleDetailsFacture"
+                    style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+            <Button fx:id="genererFactureButton" text="Générer Facture" onAction="#handleGenererFacture"
+                    style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Separator orientation="VERTICAL"/>
+            <Button fx:id="ajouterPaiementButton" text="Ajouter Paiement" onAction="#handleAjouterPaiement"
+                    style="-fx-background-color: #FF9800; -fx-text-fill: white;"/>
+            <Button fx:id="planPaiementButton" text="Plan de Paiement" onAction="#handlePlanPaiement"
+                    style="-fx-background-color: #9C27B0; -fx-text-fill: white;"/>
+            <Separator orientation="VERTICAL"/>
+            <Button fx:id="annulerFactureButton" text="Annuler" onAction="#handleAnnulerFacture"
+                    style="-fx-background-color: #F44336; -fx-text-fill: white;"/>
+            <Button fx:id="exporterFactureButton" text="Exporter" onAction="#handleExporterFacture"
+                    style="-fx-background-color: #607D8B; -fx-text-fill: white;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

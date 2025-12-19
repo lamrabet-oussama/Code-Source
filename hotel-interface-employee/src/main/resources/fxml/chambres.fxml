@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.oussamalamrabet.hotel.employee.controller.ChambresController"
+           >
+
+    <top>
+        <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15;">
+            <Label text="Gestion des Chambres" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Rechercher par numéro ou description..." prefWidth="250">
+                    <tooltip><Tooltip text="Tapez le numéro de chambre ou un mot-clé de la description"/></tooltip>
+                </TextField>
+                <ComboBox fx:id="typeComboBox" promptText="Tous les types" prefWidth="150">
+                    <tooltip><Tooltip text="Filtrer par type de chambre"/></tooltip>
+                </ComboBox>
+                <ComboBox fx:id="statutComboBox" promptText="Tous les statuts" prefWidth="150">
+                    <tooltip><Tooltip text="Filtrer par statut de chambre"/></tooltip>
+                </ComboBox>
+                <ComboBox fx:id="etageComboBox" promptText="Tous étages" prefWidth="120">
+                    <tooltip><Tooltip text="Filtrer par étage"/></tooltip>
+                </ComboBox>
+                <Button text="Rechercher" onAction="#handleSearch" style="-fx-background-color: #2196F3; -fx-text-fill: white;">
+                    <tooltip><Tooltip text="Rechercher avec les critères sélectionnés"/></tooltip>
+                </Button>
+                <Button text="Réinitialiser" onAction="#handleShowAll" style="-fx-background-color: #607D8B; -fx-text-fill: white;">
+                    <tooltip><Tooltip text="Afficher toutes les chambres"/></tooltip>
+                </Button>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Nouvelle Chambre" onAction="#handleNouvelleChambre" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;">
+                    <tooltip><Tooltip text="Créer une nouvelle chambre"/></tooltip>
+                </Button>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="chambresTable" style="-fx-background-color: white;">
+            <columns>
+                <TableColumn text="ID" prefWidth="50">
+                    <cellValueFactory><PropertyValueFactory property="id"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Numéro" prefWidth="100">
+                    <cellValueFactory><PropertyValueFactory property="numero"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Type" prefWidth="150">
+                    <cellValueFactory><PropertyValueFactory property="type"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Prix/Nuit" prefWidth="100">
+                    <cellValueFactory><PropertyValueFactory property="prixParNuit"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Capacité" prefWidth="80">
+                    <cellValueFactory><PropertyValueFactory property="capacite"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Étage" prefWidth="70">
+                    <cellValueFactory><PropertyValueFactory property="etage"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Statut" prefWidth="120">
+                    <cellValueFactory><PropertyValueFactory property="statut"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Description" prefWidth="250">
+                    <cellValueFactory><PropertyValueFactory property="description"/></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" style="-fx-background-color: #f8f9fa; -fx-padding: 15; -fx-border-color: #dee2e6; -fx-border-width: 1 0 0 0;">
+            <Button text="✏️ Modifier" onAction="#handleModifier" style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-padding: 5 15;">
+                <tooltip><Tooltip text="Modifier la chambre sélectionnée"/></tooltip>
+            </Button>
+            <Button text="🗑️ Supprimer" onAction="#handleSupprimer" style="-fx-background-color: #F44336; -fx-text-fill: white; -fx-padding: 5 15;">
+                <tooltip><Tooltip text="Supprimer définitivement la chambre sélectionnée"/></tooltip>
+            </Button>
+            <Separator orientation="VERTICAL"/>
+            <Label text="Changer le statut:" style="-fx-font-weight: bold; -fx-text-fill: #495057;"/>
+            <Button text="✅ Disponible" onAction="#handleMarquerDisponible" style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-padding: 5 15;">
+                <tooltip><Tooltip text="Marquer la chambre comme disponible"/></tooltip>
+            </Button>
+            <Button text="🔒 Occupée" onAction="#handleMarquerOccupee" style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-padding: 5 15;">
+                <tooltip><Tooltip text="Marquer la chambre comme occupée"/></tooltip>
+            </Button>
+            <Button text="🔧 Maintenance" onAction="#handleMarquerMaintenance" style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-padding: 5 15;">
+                <tooltip><Tooltip text="Marquer la chambre en maintenance"/></tooltip>
+            </Button>
+            <Region HBox.hgrow="ALWAYS"/>
+            <VBox alignment="CENTER_RIGHT" spacing="2">
+                <Label fx:id="countLabel" text="0 chambre(s)" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #495057;"/>
+                <Label fx:id="statsLabel" text="" style="-fx-font-size: 11; -fx-text-fill: #6c757d;"/>
+            </VBox>
+        </HBox>
+    </bottom>
+
+</BorderPane>
+

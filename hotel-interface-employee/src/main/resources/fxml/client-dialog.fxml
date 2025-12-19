@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<DialogPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.oussamalamrabet.hotel.employee.controller.ClientDialogController">
+
+    <headerText>Gestion de Client</headerText>
+
+    <content>
+        <VBox spacing="20" style="-fx-padding: 25;">
+
+            <!-- Informations personnelles -->
+            <TitledPane text="👤 Informations Personnelles" expanded="true" collapsible="false">
+                <GridPane hgap="20" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="140" prefWidth="140"/>
+                        <ColumnConstraints minWidth="250" prefWidth="250" hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="140" prefWidth="140"/>
+                        <ColumnConstraints minWidth="250" prefWidth="250" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Nom *:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="nomField" GridPane.rowIndex="0" GridPane.columnIndex="1" promptText="Ex: Alami">
+                        <tooltip><Tooltip text="Nom de famille du client (obligatoire)"/></tooltip>
+                    </TextField>
+
+                    <Label text="Prénom *:" GridPane.rowIndex="0" GridPane.columnIndex="2" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="prenomField" GridPane.rowIndex="0" GridPane.columnIndex="3" promptText="Ex: Mohammed">
+                        <tooltip><Tooltip text="Prénom du client (obligatoire)"/></tooltip>
+                    </TextField>
+
+                    <Label text="Email *:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="emailField" GridPane.rowIndex="1" GridPane.columnIndex="1" promptText="exemple@email.com">
+                        <tooltip><Tooltip text="Adresse email unique (obligatoire)"/></tooltip>
+                    </TextField>
+
+                    <Label text="Téléphone:" GridPane.rowIndex="1" GridPane.columnIndex="2" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="telephoneField" GridPane.rowIndex="1" GridPane.columnIndex="3" promptText="Ex: 0612345678">
+                        <tooltip><Tooltip text="Numéro de téléphone du client"/></tooltip>
+                    </TextField>
+
+                    <Label text="CIN:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="cinField" GridPane.rowIndex="2" GridPane.columnIndex="1" promptText="Ex: AB123456">
+                        <tooltip><Tooltip text="Carte d'identité nationale (optionnel mais unique si fourni)"/></tooltip>
+                    </TextField>
+
+                    <Label text="Date de naissance:" GridPane.rowIndex="2" GridPane.columnIndex="2" style="-fx-font-weight: bold;"/>
+                    <DatePicker fx:id="dateNaissancePicker" GridPane.rowIndex="2" GridPane.columnIndex="3">
+                        <tooltip><Tooltip text="Date de naissance du client"/></tooltip>
+                    </DatePicker>
+                </GridPane>
+            </TitledPane>
+
+            <!-- Type et classification -->
+            <TitledPane text="🏷️ Classification Client" expanded="true" collapsible="false">
+                <GridPane hgap="20" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="140" prefWidth="140"/>
+                        <ColumnConstraints minWidth="250" prefWidth="250" hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="140" prefWidth="140"/>
+                        <ColumnConstraints minWidth="250" prefWidth="250" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Type Client *:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="typeClientComboBox" GridPane.rowIndex="0" GridPane.columnIndex="1" maxWidth="Infinity">
+                        <tooltip><Tooltip text="Type de client : Standard, VIP ou Entreprise"/></tooltip>
+                    </ComboBox>
+
+                    <Label text="Nationalité:" GridPane.rowIndex="0" GridPane.columnIndex="2" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="nationaliteComboBox" GridPane.rowIndex="0" GridPane.columnIndex="3" maxWidth="Infinity" editable="true">
+                        <tooltip><Tooltip text="Nationalité du client"/></tooltip>
+                    </ComboBox>
+                </GridPane>
+            </TitledPane>
+
+            <!-- Adresse -->
+            <TitledPane text="📍 Adresse" expanded="true" collapsible="false">
+                <GridPane hgap="20" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="140" prefWidth="140"/>
+                        <ColumnConstraints minWidth="520" prefWidth="520" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Adresse complète:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;" alignment="TOP_LEFT"/>
+                    <TextArea fx:id="adresseField" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                             promptText="Numéro, rue, ville, code postal..."
+                             prefRowCount="3" wrapText="true">
+                        <tooltip><Tooltip text="Adresse complète du client"/></tooltip>
+                    </TextArea>
+                </GridPane>
+            </TitledPane>
+
+            <!-- Messages d'erreur -->
+            <Label fx:id="errorLabel" text="" style="-fx-text-fill: #dc3545; -fx-font-weight: bold; -fx-background-color: #f8d7da; -fx-padding: 10; -fx-border-color: #f5c6cb; -fx-border-radius: 5; -fx-background-radius: 5;" visible="false" managed="false"/>
+
+            <!-- Note obligatoire -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="* Champs obligatoires" style="-fx-font-size: 12; -fx-text-fill: #6c757d; -fx-font-style: italic;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="💡 Les emails et CIN doivent être uniques" style="-fx-font-size: 11; -fx-text-fill: #6c757d; -fx-font-style: italic;"/>
+            </HBox>
+        </VBox>
+    </content>
+
+    <buttonTypes>
+        <ButtonType fx:id="saveButtonType" text="💾 Enregistrer" buttonData="OK_DONE"/>
+        <ButtonType fx:id="cancelButtonType" text="❌ Annuler" buttonData="CANCEL_CLOSE"/>
+    </buttonTypes>
+
+</DialogPane>

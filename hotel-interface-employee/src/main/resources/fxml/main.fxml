@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.oussamalamrabet.hotel.employee.controller.MainController">
+
+    <!-- Menu supérieur -->
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="Fichier">
+                    <MenuItem text="Rafraîchir" onAction="#handleRefresh"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Déconnexion" onAction="#handleLogout"/>
+                    <MenuItem text="Quitter" onAction="#handleExit"/>
+                </Menu>
+                <Menu text="Actions">
+                    <MenuItem text="Nouvelle Réservation" onAction="#showReservations"/>
+                    <MenuItem text="Nouveau Client" onAction="#showClients"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Générer Facture" onAction="#showFactures"/>
+                    <MenuItem text="Nouveau Paiement" onAction="#showPaiements"/>
+                </Menu>
+                <Menu text="Rapports">
+                    <MenuItem text="Rapport d'Occupation" onAction="#showReports"/>
+                    <MenuItem text="Rapport de Revenus" onAction="#showReports"/>
+                </Menu>
+                <Menu text="Aide">
+                    <MenuItem text="À propos" onAction="#handleAbout"/>
+                </Menu>
+            </MenuBar>
+
+            <!-- Barre d'outils -->
+            <ToolBar style="-fx-background-color: #2196F3;">
+                <Label text="Système de Gestion d'Hôtel" style="-fx-text-fill: white; -fx-font-size: 16; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="userLabel" text="Utilisateur: Admin" style="-fx-text-fill: white; -fx-font-size: 12;"/>
+                <Separator orientation="VERTICAL"/>
+                <Label fx:id="dateLabel" text="Date" style="-fx-text-fill: white; -fx-font-size: 12;"/>
+            </ToolBar>
+        </VBox>
+    </top>
+
+    <!-- Contenu principal -->
+    <center>
+        <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE">
+
+            <!-- Tab Dashboard -->
+            <Tab text="Dashboard" fx:id="dashboardTab">
+                <VBox spacing="20" alignment="CENTER" style="-fx-padding: 30;">
+                    <Label text="Connexion Réussie !" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: green;"/>
+                    <Label text="Bienvenue dans le Système de Gestion d'Hôtel" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+                    <Label fx:id="welcomeUserLabel" text="Interface Employé" style="-fx-font-size: 14;"/>
+
+                    <VBox spacing="15" style="-fx-padding: 20; -fx-background-color: #f5f5f5; -fx-background-radius: 10;">
+                        <Label text="Modules disponibles:" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                        <Button text="Gestion des Chambres" onAction="#showChambres" style="-fx-pref-width: 250; -fx-pref-height: 40; -fx-font-size: 14;"/>
+                        <Button text="Gestion des Clients" onAction="#showClients" style="-fx-pref-width: 250; -fx-pref-height: 40; -fx-font-size: 14;"/>
+                        <Button text="Gestion des Réservations" onAction="#showReservations" style="-fx-pref-width: 250; -fx-pref-height: 40; -fx-font-size: 14;"/>
+                        <Button text="Factures et Paiements" onAction="#showFactures" style="-fx-pref-width: 250; -fx-pref-height: 40; -fx-font-size: 14;"/>
+                        <Button text="Rapports" onAction="#showReports" style="-fx-pref-width: 250; -fx-pref-height: 40; -fx-font-size: 14;"/>
+                    </VBox>
+                </VBox>
+            </Tab>
+
+            <!-- Tab Chambres - Charge le vrai module -->
+            <Tab text="Chambres" fx:id="chambresTab">
+                <fx:include source="chambres.fxml"/>
+            </Tab>
+
+            <!-- Tab Clients - Charge le vrai module -->
+            <Tab text="Clients" fx:id="clientsTab">
+                <fx:include source="clients.fxml"/>
+            </Tab>
+
+            <!-- Tab Réservations - Charge le vrai module -->
+            <Tab text="Réservations" fx:id="reservationsTab">
+                <fx:include source="reservations.fxml"/>
+            </Tab>
+
+            <!-- Tab Factures -->
+            <Tab text="Factures" fx:id="facturesTab">
+                <VBox spacing="20" style="-fx-padding: 30;">
+                    <Label text="💰 Gestion des Factures" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+
+                    <!-- Statistiques rapides -->
+                    <HBox spacing="20" alignment="CENTER_LEFT" style="-fx-background-color: #f5f5f5; -fx-padding: 10; -fx-background-radius: 5;">
+                        <VBox alignment="CENTER" spacing="5">
+                            <Label text="Total Factures" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                            <Label text="5" style="-fx-font-size: 18; -fx-text-fill: #2196F3;"/>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="5">
+                            <Label text="Payées" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                            <Label text="2" style="-fx-font-size: 18; -fx-text-fill: #4CAF50;"/>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="5">
+                            <Label text="En attente" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                            <Label text="3" style="-fx-font-size: 18; -fx-text-fill: #FF9800;"/>
+                        </VBox>
+                    </HBox>
+
+                    <HBox spacing="10">
+                        <Button text="📄 Générer Facture" onAction="#handleGenererFacture" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Button text="💰 Ajouter Paiement" onAction="#showAjouterPaiement" style="-fx-background-color: #FF9800; -fx-text-fill: white;"/>
+                        <Button text="📊 Voir Détails" onAction="#showDetailsFacture" style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+                        <Button text="⚙️ Modifier Statut" onAction="#showModifierStatutFacture" style="-fx-background-color: #9C27B0; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <TableView fx:id="facturesTableView" style="-fx-pref-height: 400;">
+                        <columns>
+                            <TableColumn fx:id="factureIdColumn" text="ID" prefWidth="60"/>
+                            <TableColumn fx:id="factureNumeroColumn" text="N° Facture" prefWidth="140"/>
+                            <TableColumn fx:id="factureClientColumn" text="Client" prefWidth="180"/>
+                            <TableColumn fx:id="factureDateColumn" text="Date" prefWidth="120"/>
+                            <TableColumn fx:id="factureMontantColumn" text="Montant TTC" prefWidth="100"/>
+                            <TableColumn fx:id="factureStatutColumn" text="Statut" prefWidth="120"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="Les factures apparaîtront ici. Cliquez sur 'Générer Facture' pour créer une facture."/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <Tab text="Paiements" fx:id="paiementsTab">
+                <VBox spacing="20" style="-fx-padding: 30;">
+                    <Label text="💳 Gestion des Paiements" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+                    <HBox spacing="10">
+                        <Button text="✅ Valider Paiement" onAction="#showValiderPaiement" style="-fx-background-color: #FF9800; -fx-text-fill: white;"/>
+                        <Button text="⚙️ Modifier Statut" onAction="#showModifierStatutPaiement" style="-fx-background-color: #9C27B0; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Button text="📊 Voir Détails" onAction="#showDetailsPaiement" style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+                    </HBox>
+                    <TableView fx:id="paiementsTableView" style="-fx-pref-height: 400;">
+                        <columns>
+                            <TableColumn fx:id="paiementIdColumn" text="ID" prefWidth="60"/>
+                            <TableColumn fx:id="paiementNumeroColumn" text="N° Paiement" prefWidth="140"/>
+                            <TableColumn fx:id="paiementFactureColumn" text="Facture" prefWidth="120"/>
+                            <TableColumn fx:id="paiementMontantColumn" text="Montant" prefWidth="100"/>
+                            <TableColumn fx:id="paiementMethodeColumn" text="Méthode" prefWidth="120"/>
+                            <TableColumn fx:id="paiementStatutColumn" text="Statut" prefWidth="100"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="Les paiements apparaîtront ici. Cliquez sur 'Nouveau Paiement' pour commencer."/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- Tab Rapports -->
+            <Tab text="Rapports" fx:id="rapportsTab">
+                <VBox spacing="30" style="-fx-padding: 50; -fx-alignment: CENTER;">
+                    <Label text="📊 Rapports et Statistiques" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2196F3;"/>
+
+                    <VBox spacing="20" style="-fx-alignment: CENTER;">
+                        <Label text="Consultez les statistiques et rapports de votre hôtel"
+                               style="-fx-font-size: 16; -fx-text-fill: #666; -fx-text-alignment: CENTER;"/>
+
+                        <Button text="📈 Voir les Statistiques" onAction="#showRapports"
+                                style="-fx-font-size: 18; -fx-padding: 15 30; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+
+                        <VBox spacing="15" style="-fx-background-color: #f8f9fa; -fx-padding: 25; -fx-background-radius: 10; -fx-max-width: 500;">
+                            <Label text="📋 Ce que vous trouverez :" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                            <Label text="• Statistiques générales des factures et paiements" style="-fx-font-size: 13;"/>
+                            <Label text="• Répartition des statuts par pourcentages" style="-fx-font-size: 13;"/>
+                            <Label text="• Détails des revenus par méthode de paiement" style="-fx-font-size: 13;"/>
+                            <Label text="• Analyses visuelles simples et claires" style="-fx-font-size: 13;"/>
+                        </VBox>
+                    </VBox>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <!-- Barre de statut -->
+    <bottom>
+        <HBox style="-fx-background-color: #f0f0f0; -fx-padding: 5 10;">
+            <Label fx:id="statusLabel" text="Prêt" style="-fx-font-size: 11;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="connectionLabel" text="● Connecté" style="-fx-text-fill: green; -fx-font-size: 11;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

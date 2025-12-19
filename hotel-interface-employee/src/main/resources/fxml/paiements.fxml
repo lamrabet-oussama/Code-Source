@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.oussamalamrabet.hotel.employee.controller.PaiementsController">
+
+    <top>
+        <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15;">
+            <Label text="💳 Gestion des Paiements" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <ComboBox fx:id="statutPaiementComboBox" promptText="Statut" prefWidth="130"/>
+                <ComboBox fx:id="methodePaiementComboBox" promptText="Méthode" prefWidth="130"/>
+                <DatePicker fx:id="dateDebutPaiementPicker" promptText="Date début" prefWidth="130"/>
+                <DatePicker fx:id="dateFinPaiementPicker" promptText="Date fin" prefWidth="130"/>
+                <Button text="🔍 Filtrer" onAction="#handleFiltrer" style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+                <Button text="🔄 Tout afficher" onAction="#handleToutAfficher" style="-fx-background-color: #607D8B; -fx-text-fill: white;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="statistiquesPaiementLabel" text="0 paiement(s)" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+            </HBox>
+
+            <!-- Statistiques rapides -->
+            <HBox spacing="20" alignment="CENTER_LEFT" style="-fx-background-color: #f5f5f5; -fx-padding: 10; -fx-background-radius: 5;">
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="Validés" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                    <Label fx:id="totalValidesLabel" text="0" style="-fx-font-size: 14; -fx-text-fill: #4CAF50;"/>
+                </VBox>
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="En attente" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                    <Label fx:id="totalAttenteLabel" text="0" style="-fx-font-size: 14; -fx-text-fill: #FF9800;"/>
+                </VBox>
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="Annulés" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                    <Label fx:id="totalAnnulesLabel" text="0" style="-fx-font-size: 14; -fx-text-fill: #F44336;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="paiementsTable" style="-fx-background-color: white;">
+            <columns>
+                <TableColumn fx:id="idPaiementColumn" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="numeroPaiementColumn" text="N° Paiement" prefWidth="140"/>
+                <TableColumn fx:id="facturePaiementColumn" text="Facture" prefWidth="120"/>
+                <TableColumn fx:id="datePaiementColumn" text="Date" prefWidth="120"/>
+                <TableColumn fx:id="montantPaiementColumn" text="Montant" prefWidth="100"/>
+                <TableColumn fx:id="methodePaiementColumn" text="Méthode" prefWidth="120"/>
+                <TableColumn fx:id="statutPaiementColumn" text="Statut" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" style="-fx-background-color: white; -fx-padding: 15;">
+            <Button fx:id="detailsPaiementButton" text="Détails" onAction="#handleDetailsPaiement"
+                    style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+            <Button fx:id="nouveauPaiementButton" text="Nouveau Paiement" onAction="#handleNouveauPaiement"
+                    style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Separator orientation="VERTICAL"/>
+            <Button fx:id="validerPaiementButton" text="Valider" onAction="#handleValiderPaiement"
+                    style="-fx-background-color: #FF9800; -fx-text-fill: white;"/>
+            <Button fx:id="annulerPaiementButton" text="Annuler" onAction="#handleAnnulerPaiement"
+                    style="-fx-background-color: #F44336; -fx-text-fill: white;"/>
+            <Separator orientation="VERTICAL"/>
+            <Button fx:id="exporterPaiementsButton" text="Exporter" onAction="#handleExporterPaiements"
+                    style="-fx-background-color: #607D8B; -fx-text-fill: white;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

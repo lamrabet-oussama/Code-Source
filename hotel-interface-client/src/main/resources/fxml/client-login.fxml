@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.oussamalamrabet.hotel.client.controller.ClientLoginController"
+      alignment="CENTER" spacing="20">
+
+    <padding>
+        <Insets top="50" right="50" bottom="50" left="50"/>
+    </padding>
+
+    <Label text="Connexion Client" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <VBox spacing="10" alignment="CENTER">
+        <Label text="Email:"/>
+        <TextField fx:id="emailField" prefWidth="250"/>
+
+        <Label text="Mot de passe:"/>
+        <PasswordField fx:id="passwordField" prefWidth="250"/>
+
+        <Label fx:id="errorLabel" text="" style="-fx-text-fill: red;"/>
+
+        <Button text="Se connecter" onAction="#handleLogin" prefWidth="200" prefHeight="35"/>
+
+        <Button text="Continuer sans compte" onAction="#handleContinueWithoutLogin" prefWidth="200"/>
+    </VBox>
+
+    <Label text="Comptes test: client1@email.com / client123" style="-fx-font-size: 10px;"/>
+
+</VBox>
+

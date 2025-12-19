@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.oussamalamrabet.hotel.client.controller.RechercheController">
+
+    <top>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Recherche de Chambres Disponibles" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Date début:"/>
+                <DatePicker fx:id="dateDebutPicker" prefWidth="150"/>
+
+                <Label text="Date fin:"/>
+                <DatePicker fx:id="dateFinPicker" prefWidth="150"/>
+
+                <Button text="Rechercher" onAction="#rechercher"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="chambresTable">
+            <padding>
+                <Insets top="10" right="20" bottom="20" left="20"/>
+            </padding>
+            <columns>
+                <TableColumn text="Numéro" prefWidth="100">
+                    <cellValueFactory><PropertyValueFactory property="numero"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Type" prefWidth="150">
+                    <cellValueFactory><PropertyValueFactory property="type"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Prix/Nuit" prefWidth="100">
+                    <cellValueFactory><PropertyValueFactory property="prixParNuit"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Capacité" prefWidth="100">
+                    <cellValueFactory><PropertyValueFactory property="capacite"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Description" prefWidth="300">
+                    <cellValueFactory><PropertyValueFactory property="description"/></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER">
+            <padding>
+                <Insets top="10" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label fx:id="messageLabel" text=""/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
+
